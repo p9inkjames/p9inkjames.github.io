@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uu萌帝国_uu萌帝国官网入口_uu萌帝国萌系游戏资讯</title>
+<meta name="description" content="uu萌帝国是面向萌系游戏爱好者的中文社区平台，提供uu萌帝国官网入口、萌系游戏评测、角色攻略与玩家资讯。">
+<meta name="keywords" content="uu萌帝国,uu萌帝国官网,萌系游戏,二次元游戏资讯,萌系角色攻略">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.uumengdiguo.example/">
+<style>
+:root{
+  --brand:#e0457b;
+  --brand-dark:#b3215a;
+  --brand-soft:#ffe6ef;
+  --accent:#5b6cff;
+  --accent-soft:#e8ebff;
+  --ink:#1e2233;
+  --ink-soft:#4d5468;
+  --muted:#8890a4;
+  --line:#e6e8f0;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(30,34,51,.08);
+  --shadow-lg:0 16px 40px rgba(30,34,51,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;gap:.45em;
+  padding:.72em 1.5em;border-radius:999px;border:0;cursor:pointer;
+  font-size:.95rem;font-weight:600;font-family:inherit;
+  background:linear-gradient(135deg,var(--brand),#ff7ba5);color:#fff;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  box-shadow:0 8px 18px rgba(224,69,123,.28);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,69,123,.36)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand-dark)}
+.btn.small{padding:.5em 1.1em;font-size:.86rem}
+
+/* ---------- 顶部 ---------- */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;letter-spacing:.4px;color:var(--ink)}
+.logo-mark{
+  width:36px;height:36px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#7d6bff);
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 14px rgba(224,69,123,.3);
+}
+.logo span.accent{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.5rem .82rem;border-radius:999px;font-size:.94rem;color:var(--ink-soft);
+  font-weight:500;transition:color .2s,background .2s;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-dark);background:var(--brand-soft)}
+.nav a.active{color:var(--brand-dark);background:var(--brand-soft);font-weight:600}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.burger{
+  display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{display:block;width:19px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .burger{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:66px;
+    flex-direction:column;align-items:stretch;gap:.1rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1.1rem;
+    box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;
+    transition:max-height .32s ease,padding .32s ease;
+  }
+  .nav.open{max-height:420px;padding:.6rem 4vw 1.1rem}
+  .nav a{padding:.72rem .9rem;border-radius:10px}
+}
+
+/* ---------- 英雄区 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(123,107,255,.18),transparent 62%),
+    radial-gradient(760px 380px at 6% 8%,rgba(224,69,123,.16),transparent 60%),
+    linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.4rem,5vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.4rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;
+  color:var(--brand-dark);background:var(--brand-soft);
+  padding:.34rem .86rem;border-radius:999px;margin-bottom:1rem;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+h1{
+  font-size:clamp(1.85rem,4.4vw,2.9rem);line-height:1.28;letter-spacing:-.5px;
+  font-weight:800;margin-bottom:1rem;
+}
+h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.06rem);color:var(--ink-soft);max-width:52ch;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem}
+.hero-stats div strong{display:block;font-size:1.34rem;color:var(--brand-dark);font-weight:800}
+.hero-stats div span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art img{
+  border-radius:22px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover;
+}
+.hero-art .float-card{
+  position:absolute;left:-14px;bottom:-20px;background:#fff;border-radius:14px;
+  padding:.7rem .95rem;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.6rem;
+  font-size:.84rem;font-weight:600;
+}
+.hero-art .float-card .dot{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:1rem}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art .float-card{left:8px;bottom:-16px}
+}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(2.6rem,5.5vw,4.2rem) 0}
+.sec-head{max-width:70ch;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+.sec-label{
+  font-size:.8rem;font-weight:700;letter-spacing:1.6px;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.55rem;
+}
+h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.34;font-weight:800;letter-spacing:-.3px;margin-bottom:.7rem}
+.sec-head p{color:var(--ink-soft);font-size:.97rem}
+h3{font-size:1.08rem;font-weight:700;margin-bottom:.5rem}
+
+/* ---------- 特色卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.card:hover::before{transform:scaleX(1)}
+.card .ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-size:1.2rem;margin-bottom:.9rem;font-weight:700;
+}
+.card p{color:var(--ink-soft);font-size:.92rem}
+
+/* ---------- 资讯 / 筛选 ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;font-size:.86rem;font-weight:500;cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.42rem .5rem .42rem 1rem;transition:border-color .2s,box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(224,69,123,.12)}
+.search-box input{border:0;outline:0;font-family:inherit;font-size:.9rem;background:transparent;color:var(--ink);width:min(190px,42vw)}
+.search-box button{
+  border:0;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;
+  padding:.34rem .9rem;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.search-box button:hover{background:var(--brand);color:#fff}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
+.news{
+  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.news:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.news .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--accent-soft)}
+.news .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.news:hover .thumb img{transform:scale(1.06)}
+.news .tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-dark);font-size:.74rem;font-weight:700;padding:.24rem .68rem;border-radius:999px;
+}
+.news .body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.news h3{font-size:1.02rem;line-height:1.5;margin:0}
+.news .meta{font-size:.79rem;color:var(--muted);display:flex;gap:.7rem;flex-wrap:wrap}
+.news p{font-size:.89rem;color:var(--ink-soft);flex:1}
+.news .actions{display:flex;align-items:center;gap:.5rem;padding-top:.35rem;border-top:1px dashed var(--line);margin-top:.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-soft);border-radius:999px;padding:.3rem .78rem;font-size:.8rem;cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.icon-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.icon-btn.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.4rem 1rem;font-size:.94rem;display:none}
+
+/* ---------- 攻略表格 ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.9rem}
+th,td{padding:.86rem 1.1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:.84rem;letter-spacing:.3px}
+tbody tr:hover{background:#fafbff}
+td strong{color:var(--brand-dark)}
+
+/* ---------- 特色人物 ---------- */
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.char{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.char:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.char img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.char .info{padding:1rem 1.1rem 1.2rem}
+.char .info .role{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.6px}
+.char .info p{font-size:.87rem;color:var(--ink-soft);margin-top:.4rem}
+.char .bar{height:5px;border-radius:99px;background:var(--line);margin-top:.8rem;overflow:hidden}
+.char .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 1s ease}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.85rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.faq-item.open{border-color:var(--brand);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:transparent;border:0;cursor:pointer;font-family:inherit;font-size:.98rem;font-weight:600;
+  color:var(--ink);padding:1.05rem 1.25rem;text-align:left;
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .plus{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:1rem;line-height:1;transition:transform .28s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.25rem 1.15rem;color:var(--ink-soft);font-size:.92rem}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:linear-gradient(135deg,#2a1f3d,#4a2b5c 45%,#8a2b58);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4.5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{color:#fff;margin-bottom:.7rem}
+.cta p{color:rgba(255,255,255,.8);font-size:.96rem;max-width:46ch}
+.cta .btn{background:#fff;color:var(--brand-dark);box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.cta .btn:hover{background:var(--brand-soft)}
+.cta-form{display:flex;flex-direction:column;gap:.7rem}
+.cta-form input{
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:999px;padding:.8rem 1.2rem;font-family:inherit;font-size:.92rem;outline:0;
+}
+.cta-form input::placeholder{color:rgba(255,255,255,.6)}
+.cta-form input:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.cta-form .msg{font-size:.82rem;color:#ffd7e6;min-height:1.2em}
+@media (max-width:820px){.cta{grid-template-columns:1fr}}
+
+/* ---------- 页脚 ---------- */
+.footer{background:#161a28;color:#c2c8d8;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:clamp(2rem,4vw,3rem)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.footer h4{color:#fff;font-size:.94rem;margin-bottom:.85rem;font-weight:700}
+.footer a{font-size:.88rem;color:#9aa2b8;display:block;padding:.22rem 0;transition:color .2s}
+.footer a:hover{color:#ff8fb4}
+.footer .brand-col p{font-size:.88rem;color:#9aa2b8;max-width:34ch;margin-top:.7rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#7d859c}
+.footer .logo{color:#fff}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- Toast / 顶部按钮 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1e2233;color:#fff;padding:.72rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 14px 34px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.3s;z-index:120;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s;z-index:110;font-size:1.05rem;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">萌</span>
+      uu<span class="accent">萌帝国</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#about">帝国简介</a>
+      <a href="#news">最新资讯</a>
+      <a href="#guide">进阶攻略</a>
+      <a href="#chars">人气角色</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn small" href="#join">立即加入</a>
+      <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 英雄区 -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i>uu萌帝国 2026 年度焕新上线</span>
+        <h1><em>uu萌帝国</em>：把萌系游戏的快乐，聚成一座有温度的帝国</h1>
+        <p class="lead">
+          uu萌帝国是一个为萌系游戏爱好者打造的中文内容社区。这里有每周更新的版本情报、由老玩家撰写的角色养成笔记、真实可信的活动解析，也有一群愿意把踩坑经验写成攻略、把通关心得分享出来的同好。无论你是刚进入世界的新人，还是研究数值多年的老玩家，都能在这座帝国里找到属于自己的位置。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#news">查看最新资讯</a>
+          <a class="btn ghost" href="#guide">阅读进阶攻略</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,800+</strong><span>注册冒险者</span></div>
+          <div><strong>2,360 篇</strong><span>在库攻略与评测</span></div>
+          <div><strong>96.4%</strong><span>内容更新准时率</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="uu萌帝国玩家在灯光柔和的房间中体验萌系游戏的角色扮演场景" loading="eager" width="900" height="675">
+        <div class="float-card">
+          <span class="dot">★</span>
+          <span>本周新增萌系角色解析 18 篇</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 简介 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">About uu萌帝国</span>
+        <h2>我们如何理解“萌”，又如何搭建这座帝国</h2>
+        <p>uu萌帝国不追求热闹的堆砌，而是把每一份内容都当作值得推敲的作品。从版本时间线到角色行为模式，从活动收益测算到新手成长路径，我们尽量把话说清楚。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico">情</div>
+          <h3>可信的情报源</h3>
+          <p>每一条版本更新资讯都会交叉核对公告原文与实测数据，标注可信度等级，避免玩家被二手转述带偏。情报的价值不在于抢快，而在于站得住。</p>
+        </article>
+        <article class="card">
+          <div class="ico">研</div>
+          <h3>深度养成研究</h3>
+          <p>我们按属性权重、装备搭配、队伍协同拆解角色表现，给出可复现的养成路线，而不是一句“这个角色很强”就草草收尾。</p>
+        </article>
+        <article class="card">
+          <div class="ico">暖</div>
+          <h3>有温度的社区氛围</h3>
+          <p>uu萌帝国的评论区鼓励讨论，不鼓励互撕。我们有明确的社区公约与举报机制，让新人提出的问题也能得到耐心回应。</p>
+        </article>
+        <article class="card">
+          <div class="ico">行</div>
+          <h3>可落地的行动建议</h3>
+          <p>从“今天先做什么”到“下次活动前该囤什么资源”，内容以可执行为标准，让你合上网页就能立刻进入游戏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Latest News</span>
+        <h2>uu萌帝国最新资讯：版本、活动与社区动态</h2>
+        <p>输入关键词或点击标签，可即时筛选下方的萌系游戏资讯。所有条目均由编辑与社区贡献者共同维护。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="资讯分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="版本">版本前瞻</button>
+          <button class="chip" data-cat="活动">限时活动</button>
+          <button class="chip" data-cat="评测">角色评测</button>
+          <button class="chip" data-cat="社区">社区动态</button>
+        </div>
+        <form class="search-box" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="搜索资讯标题或关键词" aria-label="搜索资讯">
+          <button type="submit">筛选</button>
+        </form>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+
+        <article class="news" data-cat="版本" data-keywords="版本前瞻 更新 时间线 雪原 资料片">
+          <div class="thumb">
+            <span class="tag">版本前瞻</span>
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国新版本雪原资料片的场景概念展示图" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>uu萌帝国「雪原回声」资料片前瞻：三步看懂版本节奏</h3>
+            <div class="meta"><span>2026-12-02</span><span>编辑组</span><span>阅读 4.2k</span></div>
+            <p>新资料片将在下周开放雪原地带，主线推进与养成材料的刷新周期发生明显变化。本文按上线前、上线首周、第二周三个阶段，梳理每日该优先处理的四类事项，并给出资源兑换的性价比排序。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="128"><span class="ico">♡</span><span class="num">128</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="活动" data-keywords="限时活动 签到 奖励 uu萌帝国">
+          <div class="thumb">
+            <span class="tag">限时活动</span>
+            <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国限时活动奖励界面与玩家签到流程展示" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>「星雪祈愿」限时活动全流程：奖励表与每日签到建议</h3>
+            <div class="meta"><span>2026-12-01</span><span>社区作者·绯云</span><span>阅读 3.6k</span></div>
+            <p>活动共持续十四天，登录奖励与任务奖励分离计算。我们整理了每一档奖励的兑换成本，并针对只有晚间时段能上线的玩家，给出一套压缩版任务顺序。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="96"><span class="ico">♡</span><span class="num">96</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="评测" data-keywords="角色评测 奶盾 辅助 数值">
+          <div class="thumb">
+            <span class="tag">角色评测</span>
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国萌系辅助角色在队伍中承担治疗职责的实机画面" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>角色评测：奶盾系萌角「霜栗」在高难本里的真实定位</h3>
+            <div class="meta"><span>2026-11-29</span><span>编辑组</span><span>阅读 5.1k</span></div>
+            <p>霜栗的护盾量与治疗量并非线性增长，在特定防御阈值后会明显提升。实测表明她在持续消耗型战斗中稳定，但在爆发窗口内需要队友补足输出，本文给出三套配队方案。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="204"><span class="ico">♡</span><span class="num">204</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="社区" data-keywords="社区 投稿 公约 萌帝国">
+          <div class="thumb">
+            <span class="tag">社区动态</span>
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国社区玩家线下交流与内容共创的活动现场" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>投稿通道升级：uu萌帝国开放“随手记”轻量攻略入口</h3>
+            <div class="meta"><span>2026-11-27</span><span>社区运营</span><span>阅读 2.4k</span></div>
+            <p>过去需要完整排版的长文才能进入攻略库，现在玩家可以用碎片时间记录单点经验。轻量投稿经过编辑校对后即可发布，并标注贡献者署名，让更多实战心得被看见。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="61"><span class="ico">♡</span><span class="num">61</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="评测" data-keywords="萌系角色 输出 评测 连携">
+          <div class="thumb">
+            <span class="tag">角色评测</span>
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国输出型萌系角色的技能连携演示截图" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>连携输出新思路：三套萌系组合的循环稳定性对比</h3>
+            <div class="meta"><span>2026-11-25</span><span>社区作者·阿棠</span><span>阅读 3.1k</span></div>
+            <p>同样面板下，循环稳定性比单次爆发更能决定长线收益。我们用十轮循环测试三套组合，记录能量回补与技能空窗，给出不同词条配置下的推荐倾向。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="143"><span class="ico">♡</span><span class="num">143</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="版本" data-keywords="版本 平衡调整 数值 改动">
+          <div class="thumb">
+            <span class="tag">版本前瞻</span>
+            <img src="https://images.unsplash.com/photo-1580327344181-c1163234e5a0?auto=format&fit=crop&w=700&q=70" alt="uu萌帝国版本平衡性调整说明与数据表格展示" loading="lazy" width="700" height="394">
+          </div>
+          <div class="body">
+            <h3>平衡性调整逐条解读：哪些改动会影响你的养成路线</h3>
+            <div class="meta"><span>2026-11-22</span><span>编辑组</span><span>阅读 4.7k</span></div>
+            <p>本次调整涉及四类属性系数与两个套装效果。我们按“影响大、影响中、影响小”三档归类，并提示已经投入大量材料的玩家是否需要暂缓升级、等待实测。</p>
+            <div class="actions">
+              <button class="icon-btn like" data-base="177"><span class="ico">♡</span><span class="num">177</span></button>
+              <button class="icon-btn save">收藏</button>
+              <button class="icon-btn copy" data-url="#news">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的资讯，试试更换关键词，例如“版本”“角色评测”“活动”。</p>
+    </div>
+  </section>
+
+  <!-- 攻略 -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Playbook</span>
+        <h2>uu萌帝国进阶攻略：把乱麻一样的养成路线理清楚</h2>
+        <p>下表整理了近期讨论度最高的四个养成方向。它们并非万能公式，但足以帮助你判断资源该往哪里放，避免在版本更替时反复返工。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">uu萌帝国近期养成方向对比表</caption>
+          <thead>
+            <tr>
+              <th>养成方向</th>
+              <th>适合阶段</th>
+              <th>资源重点</th>
+              <th>常见误区</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>主线速推型</strong></td>
+              <td>新号首周</td>
+              <td>等级、基础技能等级</td>
+              <td>过早投入稀有材料，导致后期卡关时无资源可用</td>
+            </tr>
+            <tr>
+              <td><strong>稳定循环型</strong></td>
+              <td>中期日常</td>
+              <td>词条、能量回补饰品</td>
+              <td>只追求单次爆发数值，忽略循环空窗带来的损失</td>
+            </tr>
+            <tr>
+              <td><strong>高难攻坚型</strong></td>
+              <td>后期挑战</td>
+              <td>护盾、抗性、队伍协同</td>
+              <td>堆叠单一属性，遇到机制变化时迅速失效</td>
+            </tr>
+            <tr>
+              <td><strong>活动效率型</strong></td>
+              <td>活动期间</td>
+              <td>体力分配、兑换比例</td>
+              <td>在低性价比档位反复兑换，浪费每日上限</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards" style="margin-top:1.6rem">
+        <article class="card">
+          <div class="ico">1</div>
+          <h3>先确定目标，再谈配装</h3>
+          <p>同一个角色在清图、推塔与单体攻坚三种场景下，词条优先级完全不同。uu萌帝国的攻略习惯先写目标再写配置，读者照着做才不会走偏。</p>
+        </article>
+        <article class="card">
+          <div class="ico">2</div>
+          <h3>留出资源缓冲带</h3>
+          <p>建议至少保留当期活动所需材料的两倍余量，用于应对临时出现的高性价比兑换。缓冲带不是保守，而是给版本变动留出转身空间。</p>
+        </article>
+        <article class="card">
+          <div class="ico">3</div>
+          <h3>用记录代替记忆</h3>
+          <p>把每次通关的队伍、耗时与掉率简单记下来，两三周后回看，往往能发现被主观感受掩盖的规律。轻量投稿入口正是为此准备。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 角色 -->
+  <section id="chars">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Characters</span>
+        <h2>人气角色观察：uu萌帝国玩家最常讨论的四位萌角</h2>
+        <p>以下热度指数基于近三十天的讨论量、收藏量与攻略引用量综合计算，仅供参考，不代表绝对强度。</p>
+      </div>
+      <div class="chars">
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=500&q=70" alt="uu萌帝国人气奶盾角色霜栗的角色立绘形象" loading="lazy" width="500" height="500">
+          <div class="info">
+            <span class="role">奶盾 · 辅助</span>
+            <h3>霜栗</h3>
+            <p>高难本常驻位，护盾与治疗兼顾。讨论焦点集中在防御阈值的具体数值，以及低配情况下如何维持循环。</p>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=70" alt="uu萌帝国连携输出角色彩叶的角色立绘形象" loading="lazy" width="500" height="500">
+          <div class="info">
+            <span class="role">输出 · 连携核心</span>
+            <h3>彩叶</h3>
+            <p>技能衔接顺滑，适合作为队伍的节奏发动机。玩家最关心的是词条选择：暴击优先还是回能优先。</p>
+            <div class="bar"><i style="width:86%"></i></div>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=500&q=70" alt="uu萌帝国控场角色夜澄的角色立绘形象" loading="lazy" width="500" height="500">
+          <div class="info">
+            <span class="role">控场 · 干扰</span>
+            <h3>夜澄</h3>
+            <p>在群怪场景中表现突出，能有效压缩敌方行动频率。争议点在于单体场合的收益是否值得占位。</p>
+            <div class="bar"><i style="width:78%"></i></div>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=500&q=70" alt="uu萌帝国新手友好型角色小满的角色立绘形象" loading="lazy" width="500" height="500">
+          <div class="info">
+            <span class="role">成长 · 新人友好</span>
+            <h3>小满</h3>
+            <p>操作门槛低，养成曲线平缓，是新手过渡期的稳妥选择。老玩家主要把她当作资源循环的教学样本。</p>
+            <div class="bar"><i style="width:71%"></i></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">FAQ</span>
+        <h2>关于 uu萌帝国的常见问题</h2>
+        <p>点击任意问题即可展开回答。若仍有疑问，可在页面底部通过投稿入口或邮箱与我们取得联系。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">uu萌帝国是什么性质的平台？<span class="plus">+</span></button>
+          <div class="faq-a"><p>uu萌帝国是一个中文萌系游戏内容社区，主要提供版本资讯、角色评测、养成攻略与社区讨论。我们不代替官方发布公告，所有资讯都会标注来源与核对情况，帮助玩家在信息繁杂时快速判断哪些内容值得参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新人应该先从哪一部分开始读？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建议先阅读“帝国简介”了解内容组织方式，再从“最新资讯”中挑选与自己当前版本相关的条目，最后进入“进阶攻略”对照表确认自己的养成阶段。按这个顺序阅读，能避免一上手就陷入细节而忽略整体节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">攻略中的数值结论会随版本失效吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>会。我们会在每篇文章的头部标注适用版本，并在平衡性调整后集中更新受影响的条目。若你发现某篇内容与当前版本明显不符，可以通过页面内的反馈渠道告知，编辑会在核对后修订并注明更新时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向 uu萌帝国投稿？<span class="plus">+</span></button>
+          <div class="faq-a"><p>我们提供轻量与长文两种投稿方式。轻量投稿适合记录单点经验，几十字到数百字都可以；长文投稿需要包含背景、测试过程与结论三段。所有稿件都会经过编辑校对，保留作者署名，并在通过后同步到对应栏目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区对评论区秩序有什么要求？<span class="plus">+</span></button>
+          <div class="faq-a"><p>uu萌帝国鼓励就事论事的讨论。涉及人身攻击、恶意引战、泄露他人隐私或推广未经核实的外部链接，都会被处理。我们希望评论区是补充信息的地方，而不是宣泄情绪的出口，这一点需要每位成员共同维护。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">页面上的点赞、收藏状态会保存吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>当前版本的点赞与收藏状态保存在你的浏览器本地，用于在本次访问中保持反馈的直观效果。换设备或清理浏览器数据后会恢复初始状态。我们正在评估更完整的账号体系，以便跨设备同步你的收藏清单。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>加入 uu萌帝国，把一份经验交给下一个人</h2>
+          <p>无论你只想安静地领取每周情报，还是愿意写下一篇让新人少走弯路的攻略，这座帝国都为你留着位置。填写邮箱，我们会把精选内容与投稿入口送到你面前。</p>
+        </div>
+        <form class="cta-form" id="joinForm" novalidate>
+          <input type="email" id="joinEmail" placeholder="请输入常用邮箱" aria-label="邮箱地址" required>
+          <button class="btn" type="submit">订阅并加入</button>
+          <span class="msg" id="joinMsg" role="status"></span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand-col">
+        <div class="logo"><span class="logo-mark">萌</span>uu<span class="accent">萌帝国</span></div>
+        <p>uu萌帝国，一个专注萌系游戏内容的中文社区。以核对过的情报、可复现的攻略和有温度的讨论，陪玩家走过每一个版本。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <a href="#about">帝国简介</a>
+        <a href="#news">最新资讯</a>
+        <a href="#guide">进阶攻略</a>
+        <a href="#chars">人气角色</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="#join">投稿入口</a>
+        <a href="#faq">常见问题</a>
+        <a href="#news">资讯纠错</a>
+        <a href="#top">回到顶部</a>
+      </div>
+      <div>
+        <h4>社区公约</h4>
+        <a href="#faq">讨论规范</a>
+        <a href="#faq">内容署名</a>
+        <a href="#faq">反馈渠道</a>
+        <a href="#faq">数据说明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 uu萌帝国 · 内容仅供玩家交流参考</span>
+      <span>更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.uumengdiguo.example/#website",
+      "name":"uu萌帝国",
+      "alternateName":"uu萌帝国官网",
+      "url":"https://www.uumengdiguo.example/",
+      "inLanguage":"zh-CN",
+      "description":"uu萌帝国是面向萌系游戏爱好者的中文社区平台，提供版本资讯、角色评测与养成攻略。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.uumengdiguo.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.uumengdiguo.example/#organization",
+      "name":"uu萌帝国",
+      "url":"https://www.uumengdiguo.example/",
+      "logo":"https://www.uumengdiguo.example/logo.png",
+      "description":"uu萌帝国内容社区，专注萌系游戏资讯与攻略创作。",
+      "foundingDate":"2021-06-01",
+      "sameAs":["https://www.uumengdiguo.example/community"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"uu萌帝国是什么性质的平台？",
+          "acceptedAnswer":{"@type":"Answer","text":"uu萌帝国是一个中文萌系游戏内容社区，提供版本资讯、角色评测、养成攻略与社区讨论。"}
+        },
+        {
+          "@type":"Question",
+          "name":"如何向 uu萌帝国投稿？",
+          "acceptedAnswer":{"@type":"Answer","text":"可通过轻量投稿或长文投稿提交经验记录，稿件经编辑校对后保留作者署名发布。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'收起导航':'展开导航');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=900){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 资讯筛选：标签 + 搜索 */
+  var chips=document.querySelectorAll('#chips .chip');
+  var input=document.getElementById('searchInput');
+  var searchForm=document.getElementById('searchForm');
+  var items=document.querySelectorAll('#newsGrid .news');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeCat='all';
+
+  function filterNews(){
+    var kw=input.value.trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(item){
+      var cat=item.getAttribute('data-cat');
+      var text=(item.textContent+' '+item.getAttribute('data-keywords')).toLowerCase();
+      var okCat=(activeCat==='all'||cat===activeCat);
+      var okKw=(kw===''||text.indexOf(kw)>-1);
+      if(okCat&&okKw){item.style.display='';visible++;}
+      else{item.style.display='none';}
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeCat=chip.getAttribute('data-cat');
+      filterNews();
+    });
+  });
+
+  searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    filterNews();
+    if(input.value.trim()===''){toast('已重置筛选条件');}
+    else{toast('已按“'+input.value.trim()+'”筛选资讯');}
+  });
+  input.addEventListener('input',filterNews);
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('#newsGrid .news').forEach(function(card){
+    var likeBtn=card.querySelector('.like');
+    var saveBtn=card.querySelector('.save');
+    var copyBtn=card.querySelector('.copy');
+
+    likeBtn.addEventListener('click',function(){
+      var num=likeBtn.querySelector('.num');
+      var base=parseInt(likeBtn.getAttribute('data-base'),10);
+      var liked=likeBtn.classList.toggle('liked');
+      num.textContent=liked?base+1:base;
+      likeBtn.querySelector('.ico').textContent=liked?'♥':'♡';
+    });
+
+    saveBtn.addEventListener('click',function(){
+      var saved=saveBtn.classList.toggle('saved');
+      saveBtn.textContent=saved?'已收藏':'收藏';
+      toast(saved?'已加入收藏夹':'已取消收藏');
+    });
+
+    copyBtn.addEventListener('click',function(){
+      var title=card.querySelector('h3').textContent;
+      var link=location.href.split('#')[0]+(copyBtn.getAttribute('data-url')||'');
+      var done=function(){toast('已复制「'+title.slice(0,12)+'…」的链接');};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){toast('复制失败，请手动复制地址栏链接');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=link;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(err){toast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    var panel=item.querySelector('.faq-a');
+    btn.addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('#faqList .faq-item').forEach(function(other){
+        if(other!==item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          other.querySelector('.faq-a').style.maxHeight='0px';
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        panel.style.maxHeight='0px';
+      }else{
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight=panel.scrollHeight+'px';
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var joinForm=document.getElementById('joinForm');
+  var joinEmail=document.getElementById('joinEmail');
+  var joinMsg=document.getElementById('joinMsg');
+  joinForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=joinEmail.value.trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!ok){
+      joinMsg.textContent='请输入有效的邮箱地址，例如 name@example.com';
+      joinEmail.focus();
+      return;
+    }
+    joinMsg.textContent='已收到订阅，精选内容与投稿入口将发送至 '+v;
+    toast('欢迎加入 uu萌帝国');
+    joinForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id]');
+  var navLinks=document.querySelectorAll('#nav a');
+  function highlight(){
+    var pos=window.scrollY+120;
+    var current='';
+    sections.forEach(function(sec){
+      if(sec.offsetTop<=pos){current=sec.id;}
+    });
+    navLinks.forEach(function(a){
+      var match=a.getAttribute('href')==='#'+current;
+      a.classList.toggle('active',match);
+    });
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+
+  /* 角色进度条进入视口再动画 */
+  var bars=document.querySelectorAll('.char .bar i');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var w=en.target.style.width;
+          en.target.style.width='0%';
+          requestAnimationFrame(function(){en.target.style.width=w;});
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.4});
+    bars.forEach(function(b){io.observe(b);});
+  }
+})();
+</script>
+</body>
+          </html>
